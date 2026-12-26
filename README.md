@@ -1,13 +1,32 @@
 # Artificial Society
 
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
+Watch hundreds of agents search for food, make tools and form tribes in a changing
+2D world. Each agent has its own neural network. The experiment asks whether
+learning helps a population survive across generations.
 
-> **A world where nothing is scripted — and an open question about what a society can *learn* to become.**
+## Run ten ticks on your CPU
 
-Hundreds of agents, each running its own small neural network, live in a 2D world of
-biomes, weather and seasons. They forage, fight, make tools, build, form tribes and raise
-generations. The one rule of the project: **no behaviour is hard-coded.** Whatever an agent
-does, it must have a reason — and, eventually, must *learn* — to do it.
+Use Git and Python 3.11 for this example. The first install downloads PyTorch
+and can take a few minutes. In Windows PowerShell, replace the Bash activation
+line with `.venv\Scripts\Activate.ps1`.
+
+```bash
+git clone https://github.com/mick-gsk/artificial-society.git
+cd artificial-society
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e .
+python -m artificial_society.main --headless --seed 42 --ticks 10
+```
+
+Look for `[DISCOVERY]` entries in the terminal. The simulation exits after ten
+steps without opening a window. This checks the setup. It takes a longer run
+to see how the population changes.
+
+To watch the same starting world in a window, run
+`python -m artificial_society.main --seed 42`. For the browser dashboard
+and GPU setup, see [See it yourself](#see-it-yourself).
 
 ![The live dashboard: a pixel-art world on the left, a running chronicle of agent decisions on the right](docs/images/dashboard.png)
 
@@ -65,11 +84,11 @@ not yet by deep, learned strategy. Closing that gap is the entire point of the p
 
 ## See it yourself
 
-Requires **Python 3.9+**. From the repository root:
+If you already installed the package above, skip to the window or dashboard commands. For a fresh environment with the default PyTorch build:
 
 ```bash
-python -m venv venv
-source venv/bin/activate            # Windows: venv\Scripts\activate
+python -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -e .                    # core deps: numpy, torch, pygame, …
 ```
 
